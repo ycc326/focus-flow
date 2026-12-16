@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5ef">
+    <meta name="description" content="Focus Flow：不追踪、不联网的专注计时器。给当下一段完整的时间。">
+    <title>Focus Flow · 留一点时间给当下</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="header">
+        <a class="brand" href="./" aria-label="Focus Flow 首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+          <span>focus flow<span class="brand-dot">.</span></span>
+        </a>
+        <span class="offline-note"><span aria-hidden="true"></span> 本地运行 · 无需账号</span>
+      </header>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">MAKE SPACE FOR WHAT MATTERS</p>
+          <h1 id="page-title">留一点时间，<br><em>给当下。</em></h1>
+          <p class="intro-copy">不必追踪每一分钟。选定一件事，<br>让余下的世界暂时安静。</p>
+          <label class="task-label" for="task">这一轮，只专注于</label>
+          <input id="task" class="task-input" maxlength="80" placeholder="写下一件重要的事…" autocomplete="off">
+          <div class="settings">
+            <label>专注时长
+              <select id="focus-duration">
+                <option value="15">15 分钟</option>
+                <option value="25" selected>25 分钟</option>
+                <option value="45">45 分钟</option>
+                <option value="60">60 分钟</option>
+              </select>
+            </label>
+            <label>休息时长
+              <select id="break-duration">
+                <option value="5" selected>5 分钟</option>
+                <option value="10">10 分钟</option>
+                <option value="15">15 分钟</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <section class="timer-card" aria-label="专注计时器">
+          <div class="mode-tabs" role="group" aria-label="计时模式">
+            <button class="mode-tab active" data-mode="focus" aria-pressed="true">专注</button>
+            <button class="mode-tab" data-mode="break" aria-pressed="false">休息</button>
+          </div>
+          <div class="dial">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="dial-track" cx="60" cy="60" r="54" pathLength="100"></circle>
+              <circle id="dial-progress" class="dial-progress" cx="60" cy="60" r="54" pathLength="100"></circle>
+            </svg>
+            <div class="dial-content">
+              <span id="status-label" class="status-label">准备开始</span>
+              <output id="time" role="timer" aria-live="off">25:00</output>
+              <span id="mode-label" class="mode-label">一段专注时光</span>
+            </div>
+          </div>
+          <p id="announcement" class="sr-only" aria-live="polite"></p>
+          <div class="timer-actions">
+            <button id="start" class="primary-button"><span aria-hidden="true">▶</span> 开始专注</button>
+            <button id="reset" class="icon-button" aria-label="重置当前计时" title="重置 (R)">↺</button>
+          </div>
+          <button id="next" class="next-button" hidden>开始休息 <span aria-hidden="true">→</span></button>
+          <p class="keyboard-hint"><kbd>Space</kbd> 开始 / 暂停 <span>·</span> <kbd>R</kbd> 重置</p>
+        </section>
+      </section>
+
+      <section class="history" aria-labelledby="history-title">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">A LITTLE PROGRESS, EVERY DAY</p>
+            <h2 id="history-title">今天的微小积累</h2>
+          </div>
+          <button id="clear-history" class="text-button">清除记录</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="session-count">0</strong><span>完成专注</span><small>轮</small></div>
+          <div class="stat"><strong id="focus-minutes">0</strong><span>专注时间</span><small>分钟</small></div>
+          <div class="stat stat-quote"><span class="quote-mark" aria-hidden="true">“</span><p>不追求完美的一天，<br>只收集完整的片刻。</p></div>
+        </div>
+        <ol id="session-list" class="session-list"></ol>
+        <p id="empty-history" class="empty-history">完成第一轮专注后，这里会留下你的足迹。</p>
+      </section>
+
+      <footer><span>你的数据只属于你，保存在当前浏览器中。</span><a href="https://github.com/ycc326/focus-flow" rel="noreferrer">开源 · 简单 · 专注</a></footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

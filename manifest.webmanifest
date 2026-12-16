@@ -1,0 +1,13 @@
+{
+  "name": "Focus Flow · 留一点时间给当下",
+  "short_name": "Focus Flow",
+  "description": "本地优先的专注计时器，无需账号，不收集数据。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5ef",
+  "theme_color": "#f3f5ef",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
